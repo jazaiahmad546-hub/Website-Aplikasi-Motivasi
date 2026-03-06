@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Motivasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>🌟 Aplikasi Motivasi</h2>
+  <img src="banner-motivasi.jpg" alt="Banner Motivasi" class="banner">
+</header>
+
+<!-- Halaman Notification -->
+<section id="notification" class="page active">
+  <h3>Video Motivasi</h3>
+  <div id="video-list">
+    <div class="video-card">
+      <input type="text" placeholder="Judul video">
+      <textarea placeholder="Deskripsi video"></textarea>
+      <input type="file" accept="video/mp4,video/mov,video/webm" onchange="previewVideo(this)">
+      <video controls width="100%" style="margin-top:10px; display:none;"></video>
+      <button onclick="removeVideo(this)">Hapus</button>
+    </div>
+  </div>
+  <button onclick="addVideo()">+ Tambah Video</button>
+
+  <h3>Grafik pencapaian (berdasarkan mood)</h3>
+  <div class="chart" id="chart"></div>
+</section>
+
+<!-- Halaman Peduli Mentalmu -->
+<section id="mental" class="page">
+  <h3>💭 Peduli Mentalmu</h3>
+  <p id="mental-desc">Ayo bagikan sedikit cerita dan juga saran mu!</p>
+  <input type="text" placeholder="✍️ Ubah deskripsi..." 
+         oninput="document.getElementById('mental-desc').innerText=this.value">
+  <div class="grid" id="mental-grid">
+    <div class="card"><textarea placeholder="📖 Cerita 1"></textarea></div>
+    <div class="card"><textarea placeholder="📖 Cerita 2"></textarea></div>
+    <div class="card"><textarea placeholder="💡 Saran 1"></textarea></div>
+    <div class="card"><textarea placeholder="💡 Saran 2"></textarea></div>
+  </div>
+  <button onclick="addMentalCard()">➕ Tambah Cerita dan Saran</button>
+  <img src="support.png" alt="Ilustrasi Dukungan" class="illustration">
+</section>
+
+<!-- Halaman Suasana Hati -->
+<section id="mood" class="page">
+  <h3>Atur jadwal mu agar lebih produktif</h3>
+  
+  <style>
+  .mood-happy { color: #ffcc00; font-size: 20px; }
+  .mood-neutral { color: #888; font-size: 20px; }
+  .mood-sad { color: #3399ff; font-size: 20px; }
+  td { text-align: center; padding: 10px; }
+</style>
+
+  <div class="calendar-controls">
+  <label for="month">Bulan:</label>
+  <select id="month" onchange="renderCalendar()">
+    <option value="0">Januari</option>
+    <option value="1">Februari</option>
+    <option value="2">Maret</option>
+    <option value="3">April</option>
+    <option value="4">Mei</option>
+    <option value="5">Juni</option>
+    <option value="6">Juli</option>
+    <option value="7">Agustus</option>
+    <option value="8">September</option>
+    <option value="9">Oktober</option>
+    <option value="10">November</option>
+    <option value="11">Desember</option>
+  </select>
+
+  <label for="year">Tahun:</label>
+  <select id="year" onchange="renderCalendar()"></select>
+</div>
+  <div class="calendar">
+    <table>
+      <thead>
+        <tr><th>MIN</th><th>SEN</th><th>SEL</th><th>RAB</th><th>KAM</th><th>JUM</th><th>SAB</th></tr>
+      </thead>
+      <tbody id="calendar-body"></tbody>
+    </table>
+  </div>
+  <div class="mood-options">
+    <button onclick="selectMood('Senang')">😊 Senang</button>
+    <button onclick="selectMood('Biasa')">😐 Biasa</button>
+    <button onclick="selectMood('Sedih')">😔 Sedih</button>
+  </div>
+  <div class="reason-box">
+    <label>Berikan alasanmu:</label>
+    <textarea id="reason" placeholder="Ketik di sini..."></textarea>
+    <button onclick="saveMood()">Simpan</button>
+  </div>
+</section>
+
+<!-- Halaman Akun -->
+<section id="account" class="page">
+  <h3>Akun</h3>
+  <div class="account-info">
+    <p id="username">Nama pengguna: Namamu</p>
+    <p id="useremail">Email: contoh@gmail.com</p>
+  </div>
+  <div class="account-form">
+    <h4>Ganti Akun</h4>
+    <input type="text" id="newName" placeholder="Nama baru">
+    <input type="email" id="newEmail" placeholder="Email baru">
+    <button onclick="changeAccount()">Simpan Akun Baru</button>
+  </div>
+</section>
+
+<!-- Navigasi -->
+<nav>
+  <a onclick="showPage('notification')">Notifikasi</a>
+  <a onclick="showPage('mental')">Peduli mentalmu</a>
+  <a onclick="showPage('mood')">Suasana hati</a>
+  <a onclick="showPage('account')">Akun</a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
